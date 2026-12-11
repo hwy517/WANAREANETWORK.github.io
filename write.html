@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
 
   <style>
     /* ===== Write 페이지 전용 ===== */
@@ -22,19 +21,28 @@
       flex: 1 0 auto;
       padding: 0 2rem 4rem;
     }
-    @media (min-width: 861px) {
-  .write-main { display: flex; align-items: center; }
-}
 
-    /* 글: 화면의 절반 폭 (A4 느낌) */
+    /* 글: 화면 전체 폭 */
     .write-text {
-      width: 50vw;
-      max-width: 50vw;
+      width: 100%;
+      max-width: 100%;
       font-family: 'Pretendard', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
       font-size: 0.88rem;
       line-height: 1.9;
       white-space: pre-line;      /* 입력한 줄바꿈 그대로 */
       word-break: keep-all;       /* 한글 단어 중간에서 안 끊기게 */
+    }
+
+    /* 외부 필자 글 (statement 아래) */
+    .write-guest {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--text);
+    }
+    .guest-label {
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      opacity: 0.7;
     }
 
     /* ===== "일화들" 링크 (볼드 + 밑줄) ===== */
@@ -90,10 +98,8 @@
       justify-content: space-between;
     }
     .modal-head { min-height: 48px; }
-    .modal-foot {
-      margin-top: 0.5rem;
-    }
-        .modal-label,
+    .modal-foot { margin-top: 0.5rem; }
+    .modal-label,
     .modal-count {
       font-size: 0.75rem;
       opacity: 0.7;
@@ -127,102 +133,8 @@
     .modal-btn:focus,
     .modal-btn:focus-visible { outline: none; }
 
-    /* ===== PRESS 버튼 =====
-       --w / --h : 버튼 지름 (크기를 바꾸려면 여기 숫자만 수정)
-       --o       : 눌렸을 때 내려가는 깊이 */
-    .press-wrap {
-      --w: 92px;
-      --h: 92px;
-      --o: 9px;
-      position: fixed;
-      top: 55%;                                  /* 세로: 화면 중앙 */
-      margin-top: calc((var(--h) + var(--o)) / -2);
-      margin-left: calc(var(--w) / -2);          /* 가로: 아래 JS가 메뉴 중앙에 맞춰 줘요 */
-      right: 12rem;                              /* JS가 안 돌 때의 임시 위치 */
-      z-index: 20;
-    }
-    .press {
-      position: relative;
-      display: block;
-      width: var(--w);
-      height: calc(var(--h) + var(--o));
-      padding: 0;
-      border: 0;
-      background: none;
-      cursor: pointer;
-    }
-    .press-base,
-    .press-face {
-      position: absolute;
-      left: 0;
-      width: var(--w);
-      height: var(--h);
-      border-radius: 50%;
-      box-sizing: border-box;
-    }
-    .press-base {
-      top: var(--o);
-      background: var(--text);
-    }
-    .press-face {
-      top: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: 0.02em;
-      color: var(--text);
-      background: var(--bg);
-      border: 1px solid var(--text);
-      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .press:hover .press-face { transform: translateY(calc(var(--o) * 0.5)); }   /* 커서를 올리면 반쯤 눌림 */
-    .press:active .press-face { transform: translateY(var(--o)); }               /* 누르면 완전히 눌림 */
-    .press:focus-visible { outline: 2px solid var(--text); outline-offset: 6px; border-radius: 50%; }
-    /* 출력 직후 잠깐 눌린 채로 잠겨 있음 (연타 방지) */
-    .press:disabled { cursor: default; }
-    .press:disabled .press-face { transform: translateY(var(--o)); }
-
     @media (max-width: 860px) {
       .write-main { padding: 0 1.5rem 3rem; }
-      .write-text { width: 100%; max-width: 100%; }
-      .press-wrap {
-        position: static;
-        margin: 0 0 1.5rem;
-      }
-    }
-
-       /* ===== 영수증 출력용 ===== */
-    #receipt {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      width: 79mm;
-      padding: 5mm 8mm 12mm;
-      box-sizing: border-box;
-      color: #000;
-      font-size: 11pt;
-      line-height: 1.7;
-      white-space: pre-line;
-      word-break: keep-all;
-    }
-    #receipt .receipt-time { margin-top: 4mm; font-size: 8pt; }
-    #receipt .receipt-credit { margin-top: 2mm; font-size: 8pt; }
-
-    @media print {
-      @page { margin: 0; }
-      body.page-write > *:not(#receipt) { display: none !important; }
-      body.page-write { display: block !important; min-height: 0 !important; background: #fff; }
-      #receipt {
-        display: block !important;
-        position: static !important;
-        left: auto !important;
-        width: 79mm;
-      }
-      #receipt .receipt-time { margin-top: 4mm; font-size: 8pt; }
     }
   </style>
 </head>
@@ -251,25 +163,28 @@
 
   <!-- ========== 글 ========== -->
   <main class="write-main">
-    <div class="press-wrap" id="pressWrap">
-      <button type="button" class="press" id="printBtn" aria-label="출력 (PRESS)">
-        <span class="press-base"></span>
-        <span class="press-face">PRESS</span>
-      </button>
-    </div>
 
-    <div class="write-text">
-      
+    <!-- 1. 내 statement (맨 위) -->
+    <section class="write-text">
 가벼운 무게감과 편안한 착용감으로 광고를 했던  브랜드의 신발을 신고 걷는데 발걸음이 너무 무겁고 불편해서 어떻게 걷는지를 잊어버린 것 같다거나, 엘리베이터의 비상버튼을 충동적으로 누르고 싶다거나, 인생이라는 몇 시간짜리 영화의 한 시퀀스를 통째로 놓치고 있는 기분- 따위의 것들. 
 이런 감각은 마치 하나의 장기기관처럼 느껴질 정도로 항상 수반되는 것이었다. 
-      
+
 모든 작업은 일상 속에서 어렴풋이 느껴왔던 사소로운 권태의 방아쇠가 되는 <button type="button" class="anecdote-link" id="anecdoteOpen" aria-haspopup="dialog"><strong>일화들</strong></button>에서 시작한다.
-      
+
 Walking in shoes from a brand that advertised itself on lightness and comfort, only to find my steps so heavy and awkward that I seem to have forgotten how to walk; a sudden urge to press the emergency button in an elevator; the feeling of missing an entire sequence from the several-hours-long film that is life—things like these. 
 Such sensations were with me so constantly that they felt almost like an organ of my own body. 
-      
+
 Every one of my works begins with <strong>EPISODES</strong> from everyday life that set off the faint ennui I have long sensed.
-</div>
+    </section>
+
+    <!-- 2. 외부 필자 글 (statement 아래) -->
+    <section class="write-text write-guest">
+      <div class="guest-label">Text by 필자 이름</div>
+여기에 써주신 글을 붙여 넣으세요.
+
+영문 번역이 있으면 이어서 붙이세요.
+    </section>
+
   </main>
 
   <!-- ========== 일화 카드 (평소엔 숨김) ========== -->
@@ -288,115 +203,10 @@ Every one of my works begins with <strong>EPISODES</strong> from everyday life t
     </div>
   </div>
 
-  <!-- ========== 영수증에 찍힐 내용 (화면에는 안 보여요) ========== -->
-  <div id="receipt" aria-hidden="true">
-    <div id="receiptText"></div>
-    <div class="receipt-time" id="receiptTime"></div>
-    <div class="receipt-credit">© WANAREANETWORK</div>
-  </div>
-
   <!-- ========== FOOTER ========== -->
   <footer class="site-footer">
     <span>Copyright © WANAREANETWORK All Right Reserved.</span>
-    
   </footer>
-
-  <script>
-  (function () {
-    /* ✏️ 영수증에 랜덤으로 찍힐 문장들 — 아래 목록을 원하는 문장으로 바꾸세요.
-       문장 하나 = 따옴표 하나. 줄바꿈이 필요하면 \n 을 쓰세요. */
-    var SENTENCES = [
-      `안녕 안녕 안녕
-      하세요 
-      안심하세요
-      안심하세요?`,
-      `세상은 버려진 것들로 가득 차게 되었고
-      이미 했던 생각이야 이미 했던 말들이야`,
-      `믿기지 않는 일은
-      일어난 모든 일`,
-      'I’m Fine Thankyou I’m Fine Thankyou I’m Fine Thankyou I’m Fine Thankyou I’m Fine Thankyou I’m Fine Thankyou I’m Fine Thankyou I’m Fine Thankyou I’m Fine Thankyou ',
-    ];
-
-    var SHOW_TIME   = true;   // true 로 바꾸면 영수증 아래에 날짜·시간이 같이 찍혀요
-    var COOLDOWN_MS = 4000;    // 연타 방지: 한 번 누르면 이 시간 동안 버튼이 잠겨요
-
-    var btn         = document.getElementById('printBtn');
-    var wrap        = document.getElementById('pressWrap');
-    var nav         = document.querySelector('.header-nav');
-    var receiptText = document.getElementById('receiptText');
-    var receiptTime = document.getElementById('receiptTime');
-
-    /* ----- 버튼 가로 위치: 위쪽 메뉴 묶음(About ~ Instagram)의 가로 중앙 ----- */
-    function placeButton() {
-      if (window.innerWidth <= 860) {      // 작은 화면에서는 CSS 위치를 그대로 사용
-        wrap.style.left = '';
-        wrap.style.right = '';
-        return;
-      }
-      var r = nav.getBoundingClientRect();
-      wrap.style.left  = Math.round(r.left + r.width / 2) + 'px';
-      wrap.style.right = 'auto';
-    }
-    placeButton();
-    window.addEventListener('resize', placeButton);
-    window.addEventListener('load', placeButton);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(placeButton);   // 글꼴이 로드된 뒤 메뉴 폭이 바뀌면 다시 계산
-    }
-
-    /* ----- 랜덤 문장: 모두 한 번씩 쓴 뒤에 다시 섞어요 (같은 문장이 연달아 안 나오게) ----- */
-    var bag = [];
-    var last = -1;
-
-    function refill() {
-      bag = [];
-      for (var i = 0; i < SENTENCES.length; i++) bag.push(i);
-      for (var j = bag.length - 1; j > 0; j--) {
-        var k = Math.floor(Math.random() * (j + 1));
-        var t = bag[j]; bag[j] = bag[k]; bag[k] = t;
-      }
-      if (bag.length > 1 && bag[bag.length - 1] === last) {
-        var swap = Math.floor(Math.random() * (bag.length - 1));
-        var tmp = bag[bag.length - 1];
-        bag[bag.length - 1] = bag[swap];
-        bag[swap] = tmp;
-      }
-    }
-
-    function pickSentence() {
-      if (bag.length === 0) refill();
-      last = bag.pop();
-      return SENTENCES[last];
-    }
-
-    function pad(n) { return n < 10 ? '0' + n : '' + n; }
-
-    btn.addEventListener('click', function () {
-      if (!SENTENCES.length) return;
-
-      receiptText.textContent = pickSentence();
-
-      if (SHOW_TIME) {
-        var d = new Date();
-        receiptTime.textContent =
-          d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) +
-          ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
-      } else {
-        receiptTime.textContent = '';
-      }
-
-      btn.disabled = true;
-      setTimeout(function () { btn.disabled = false; }, COOLDOWN_MS);
-
-           var mm = Math.ceil(document.getElementById('receipt').offsetHeight * 25.4 / 96);
-      if (mm < 30) mm = 30;
-      var st = document.getElementById('pageSize');
-      if (!st) { st = document.createElement('style'); st.id = 'pageSize'; document.head.appendChild(st); }
-      st.textContent = '@page { size: 79mm ' + mm + 'mm; margin: 0; }';
-      window.print();
-    });
-  })();
-  </script>
 
   <script>
   (function () {
@@ -480,28 +290,29 @@ Every one of my works begins with <strong>EPISODES</strong> from everyday life t
     });
   })();
   </script>
-<script>
-(function () {
-  var IDLE_MS = 10 * 60 * 1000;
-  var HOME = 'https://hwy517.github.io/WANAREANETWORK.github.io/index.html';
-  var timer;
 
-  var path = location.pathname;
-  var isHome = /\/index\.html$/.test(path) || /\/WANAREANETWORK\.github\.io\/?$/.test(path);
+  <script>
+  (function () {
+    var IDLE_MS = 10 * 60 * 1000;
+    var HOME = 'https://hwy517.github.io/WANAREANETWORK.github.io/index.html';
+    var timer;
 
-  function reset() {
-    clearTimeout(timer);
-    if (isHome) return;
-    timer = setTimeout(function () { location.href = HOME; }, IDLE_MS);
-  }
+    var path = location.pathname;
+    var isHome = /\/index\.html$/.test(path) || /\/WANAREANETWORK\.github\.io\/?$/.test(path);
 
-  ['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel', 'scroll', 'click']
-    .forEach(function (ev) {
-      document.addEventListener(ev, reset, { passive: true });
-    });
+    function reset() {
+      clearTimeout(timer);
+      if (isHome) return;
+      timer = setTimeout(function () { location.href = HOME; }, IDLE_MS);
+    }
 
-  reset();
-})();
-</script>
+    ['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel', 'scroll', 'click']
+      .forEach(function (ev) {
+        document.addEventListener(ev, reset, { passive: true });
+      });
+
+    reset();
+  })();
+  </script>
 </body>
 </html>
