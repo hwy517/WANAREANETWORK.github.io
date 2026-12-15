@@ -535,11 +535,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .viewer-main-img {
   margin-top: var(--header-h);
   width: 100%;
-  max-height: 70vh;
+  height: 62vh;          /* ← 고정 높이 (max-height 대신) */
+  flex: 0 0 62vh;        /* ← 글이 많아도 줄어들지 않게 */
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #000;  /* ← 원하는 색으로 */
+  background: #000;
   overflow: hidden;
 }
 .viewer-main-img img {
@@ -586,6 +587,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .viewer-info {
   padding: 2rem 2.5rem 4rem;
   max-width: 640px;
+  overflow-y: auto;
 }
 .viewer-title {
   font-size: 1.1rem;
