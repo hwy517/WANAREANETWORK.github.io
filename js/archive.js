@@ -8,7 +8,6 @@ filterBtns.forEach(btn => {
     btn.classList.add('active');
     const f = btn.dataset.filter;
     rows.forEach(row => {
-      
       row.classList.toggle('hidden', f !== 'all' && row.dataset.cat !== f);
     });
   });
@@ -41,6 +40,7 @@ if (viewer) {
 
       const url = row.dataset.url || '';
       vLink.href          = url;
+      vLink.textContent   = 'You can see here';   // ← 이 줄이 빠져 있었어요
       vLink.style.display = url ? 'inline-block' : 'none';
 
       vStrip.innerHTML = '';
@@ -76,13 +76,13 @@ if (viewer) {
 
 /* ===== 사이드 패널 (exhibition 페이지) ===== */
 if (panel) {
-  const overlay    = document.getElementById('panelOverlay');
-  const panelClose = document.getElementById('panelClose');
-  const panelImages = document.getElementById('panelImages');
-  const panelTitle  = document.getElementById('panelTitle');
+  const overlay      = document.getElementById('panelOverlay');
+  const panelClose   = document.getElementById('panelClose');
+  const panelImages  = document.getElementById('panelImages');
+  const panelTitle   = document.getElementById('panelTitle');
   const panelCaption = document.getElementById('panelCaption');
-  const panelDesc   = document.getElementById('panelDesc');
-  const panelLink   = document.getElementById('panelLink');
+  const panelDesc    = document.getElementById('panelDesc');
+  const panelLink    = document.getElementById('panelLink');
 
   rows.forEach(row => {
     row.addEventListener('click', () => {
@@ -95,17 +95,17 @@ if (panel) {
         panelImages.appendChild(img);
       });
 
-      panelTitle.textContent    = row.querySelector('.col-title').textContent.trim();
-      panelCaption.textContent  = row.dataset.caption || '';
-      panelDesc.textContent     = row.dataset.desc    || '';
-      const url = row.dataset.url || '';
-const panelLink = document.getElementById('panelLink');
-if (panelLink) {
-  panelLink.href = url;
-  panelLink.style.display = url ? 'inline-block' : 'none';
-}
+      panelTitle.textContent   = row.querySelector('.col-title').textContent.trim();
+      panelCaption.textContent = row.dataset.caption || '';
+      panelDesc.textContent    = row.dataset.desc    || '';
 
-panel.classList.add('open');
+      const url = row.dataset.url || '';
+      if (panelLink) {
+        panelLink.href = url;
+        panelLink.style.display = url ? 'inline-block' : 'none';
+      }
+
+      panel.classList.add('open');
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
