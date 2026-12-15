@@ -330,7 +330,7 @@ strong, b, th, h1, h2, h3, h4 { font-weight: 500; }
   inset: 0;
   z-index: 300;
   background: #000;
-  overflow: hidden;
+ overflow-y: auto; 
 }
 .work-viewer.open {
   display: flex;
@@ -407,7 +407,7 @@ strong, b, th, h1, h2, h3, h4 { font-weight: 500; }
 
 /* 글 영역: 남은 공간을 차지하고, 넘치면 여기서만 스크롤 */
 .viewer-info {
-  flex: 1 1 0;
+ flex: 1 0 auto;
   min-height: 0;
   overflow-y: auto;
   width: 100%;
