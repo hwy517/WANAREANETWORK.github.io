@@ -330,7 +330,12 @@ strong, b, th, h1, h2, h3, h4 { font-weight: 500; }
   inset: 0;
   z-index: 300;
   background: #000;
- overflow-y: auto; 
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.work-viewer::-webkit-scrollbar {
+  display: none;
 }
 .work-viewer.open {
   display: flex;
